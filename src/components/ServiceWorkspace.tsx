@@ -11,6 +11,7 @@ import PrefilledOperationListButton from './PrefilledOperationListButton';
 import D80OperationListButton from './D80OperationListButton';
 import ReservationDriveButton from './ReservationDriveButton';
 import './PassengerEditor.css';
+import ReservationLifecycle from './ReservationLifecycle';
 
 export type ServiceWorkspaceTab='summary'|'assignments'|'passengers'|'food'|'itinerary'|'risk';
 
@@ -62,6 +63,7 @@ export default function ServiceWorkspace({lead,service,userRole,onClose,onChange
 
       <main className="service-workspace-body">
         {loading?<div className="workspace-empty">Cargando servicio…</div>:<>
+          {tab==='summary'&&<div>{reservationLeads.map(item=><ReservationLifecycle key={item.id} lead={item} services={itinerary} scope="operations"/>)}</div>}
           {tab==='summary'&&<Summary lead={lead} service={service} passengers={passengers} assignment={assignment} supplier={supplier} vehicle={vehicle} guide={guide} driver={driver} data={data} canEdit={userRole!=='viewer'} onChanged={refreshed}/>} 
           {tab==='assignments'&&<ServiceAssignmentWorkspace lead={lead} service={service} userRole={userRole} onChanged={refreshed}/>} 
           {tab==='passengers'&&<PassengerPanel passengers={passengers} expected={tourPax} reservations={reservationLeads} foodSegments={(data.foodSegments||[]) as TourFoodSegment[]} foodAssignments={(data.foodPassengerAssignments||[]) as TourFoodPassenger[]} onChanged={refreshed}/>} 
